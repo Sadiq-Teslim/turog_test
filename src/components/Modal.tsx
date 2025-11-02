@@ -31,23 +31,20 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
     <>
       {/* Backdrop with blur effect */}
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-md bg-slate-900/60"
+        className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/70 backdrop-blur-xl p-4 sm:p-6 lg:p-8"
         onClick={handleBackdropClick}>
-        {/* Modal Content */}
-        <div className="relative bg-slate-900/90 rounded-xl shadow-2xl shadow-purple-500/10 w-full max-w-3xl mx-4 transform transition-all duration-300 ease-out scale-100 opacity-100 border border-slate-700">
-          {/* Decorative Elements */}
-          <div className="absolute -top-4 -left-4 w-24 h-24 bg-gradient-to-r from-purple-500 to-blue-500 opacity-10 rounded-full blur-xl"></div>
-          <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-gradient-to-r from-emerald-500 to-blue-500 opacity-10 rounded-full blur-xl"></div>
+  <div className="relative flex w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-950/90 shadow-2xl shadow-emerald-500/10 transition-all duration-200 max-h-[calc(100vh-2rem)] sm:max-h-[calc(100vh-4rem)]">
+          <div className="absolute -top-16 -left-20 h-40 w-40 rounded-full bg-gradient-to-r from-purple-500 to-blue-500 opacity-10 blur-3xl" />
+          <div className="absolute -bottom-24 -right-24 h-48 w-48 rounded-full bg-gradient-to-r from-emerald-500 to-blue-500 opacity-10 blur-3xl" />
 
-          {/* Modal Header */}
-          <div className="relative px-8 py-6 border-b border-slate-700/50">
-            <div className="flex items-center justify-between">
-              <div className="pr-8">
-                <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-400 leading-tight">
+          <div className="relative border-b border-slate-800/70 px-5 py-4 sm:px-8 sm:py-6">
+            <div className="flex items-start justify-between gap-4">
+              <div className="space-y-2 pr-2 sm:pr-10">
+                <h2 className="text-2xl font-bold leading-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-400 sm:text-3xl">
                   {title}
                 </h2>
                 {metadata !== false && (
-                  <div className="mt-1 flex items-center text-sm text-slate-400 gap-2">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-400 sm:text-sm">
                     {metadata ?? (
                       <>
                         <span>Nigerian Content</span>
@@ -68,10 +65,10 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
                 type="button"
                 aria-label="Close modal"
                 title="Close modal"
-                className="group p-2 rounded-full hover:bg-slate-800 transition-colors duration-200"
+                className="group rounded-full p-2 transition hover:bg-slate-800/80"
                 onClick={onClose}>
                 <svg
-                  className="w-6 h-6 text-slate-500 group-hover:text-slate-300"
+                  className="h-6 w-6 text-slate-500 transition group-hover:text-slate-300"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24">
@@ -79,27 +76,24 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="2"
-                    d="M6 18L18 6M6 6l12 12">
-                  </path>
+                    d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
             </div>
           </div>
 
-          {/* Modal Body with elegant typography */}
-          <div className="relative px-8 py-6">
+          <div className="relative flex-1 overflow-y-auto px-5 py-5 sm:px-8 sm:py-6">
             <div className={bodyClassName ?? 'prose prose-invert prose-lg max-w-none prose-headings:text-slate-200 prose-p:text-slate-300'}>
               {children}
             </div>
           </div>
 
-          {/* Modal Footer */}
-          <div className="relative px-8 py-4 bg-slate-800/50 rounded-b-xl border-t border-slate-700/50">
+          <div className="relative border-t border-slate-800/70 bg-slate-900/60 px-5 py-4 sm:px-8 sm:py-5">
             {footer ?? (
-              <div className="flex justify-end space-x-3">
+              <div className="flex justify-end gap-3">
                 <button
                   onClick={onClose}
-                  className="inline-flex items-center px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg shadow-sm text-sm font-medium text-slate-200 hover:bg-slate-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-800 focus:ring-purple-500 transition-colors duration-200">
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-600 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-slate-400/40 focus:ring-offset-2 focus:ring-offset-slate-900">
                   Close
                 </button>
               </div>
